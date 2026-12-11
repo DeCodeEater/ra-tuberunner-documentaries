@@ -1,9 +1,9 @@
 # Channel analytics (`youtube_analytics.py`)
 
 **Who reads this:** whoever pulls our channels' YouTube numbers or writes a post-mortem (the user, Claude, Gemini).
-**What it does:** logs in to our own channels (read-only), saves views, watch time, retention curves, traffic sources and thumbnail CTR, and writes a per-video `POSTMORTEM.md` that maps each retention drop to the line on screen in the final CapCut cut.
+**What it does:** logs in to our own channels (read-only), saves views, watch time, retention curves, traffic sources and thumbnail CTR, and writes a per-video `POSTMORTEM.md` that lists each retention drop by timestamp.
 
-It costs nothing. The Google Cloud project is **Ra Tuberunner** and stays in **Testing** mode: the login expires every 7 days, and the next command just opens the browser to log in again.
+It costs nothing. The config folder and Google Cloud project are shared with the recap repo (`ra-tuberunner`), so the one-time Google setup is already done. The Google Cloud project is **Ra Tuberunner** and stays in **Testing** mode: the login expires every 7 days, and the next command just opens the browser to log in again.
 
 ## One-time setup
 
@@ -11,12 +11,12 @@ It costs nothing. The Google Cloud project is **Ra Tuberunner** and stays in **T
 2. **Client file:** put the downloaded `client_secret_*.json` in `%USERPROFILE%\.config\ra-tuberunner\`, outside the repo and outside OneDrive. If it's somewhere else, set `RA_TUBERUNNER_CLIENT_SECRET` to its path. `RA_TUBERUNNER_HOME` moves the whole config folder.
 3. **Log in once per channel.** Pick the Google account and the channel (brand account) when the browser asks:
    ```
-   uv run python tools/analytics/youtube_analytics.py auth --channel ra-movie-recaps
+   uv run python tools/analytics/youtube_analytics.py auth --channel <channel>
    ```
-   It prints the YouTube channel it got. If it's the wrong one, delete `%USERPROFILE%\.config\ra-tuberunner\tokens\ra-movie-recaps.json` and run it again.
+   It prints the YouTube channel it got. If it's the wrong one, delete `%USERPROFILE%\.config\ra-tuberunner\tokens\<channel>.json` and run it again.
 4. **Start the CTR reports once per channel:**
    ```
-   uv run python tools/analytics/youtube_analytics.py reach-job --channel ra-movie-recaps
+   uv run python tools/analytics/youtube_analytics.py reach-job --channel <channel>
    ```
    YouTube posts the first daily reports within about 48 hours, plus the previous 30 days.
 
@@ -26,7 +26,7 @@ It costs nothing. The Google Cloud project is **Ra Tuberunner** and stays in **T
 |---|---|
 | After uploading a video | `link <project-dir> <video-id-or-url>`: writes `youtube.json` in the project folder |
 | Weekly, and **at least every 3–4 weeks** (CTR reports expire after 30–60 days) | `pull --channel <channel>` |
-| 3+ days after a video goes public, and again after a few weeks | `postmortem <project-dir> [--draft <draft_content.json>]` |
+| 3+ days after a video goes public, and again after a few weeks | `postmortem <project-dir>` |
 
 All commands run from the repo root as `uv run python tools/analytics/youtube_analytics.py <command> ...`.
 
@@ -45,7 +45,7 @@ All commands run from the repo root as `uv run python tools/analytics/youtube_an
 
 - **Hook kept** is the share of viewers still watching at 30 s (long-form) or 3 s (Shorts). On Shorts, values above 100% mean replays.
 - **Steepest drops** are the biggest falls over 3% of the runtime, outside the hook window and the last 5% (end screens always drop). They're measured, but *why* viewers left is [observed] until someone watches the cut: that's Gemini's watch-list.
-- **Lines on screen** come from a CapCut draft (projects before 2026-12-09). Since then ChatCut is the editor of record, and `postmortem` can't read a ChatCut timeline yet, so drops for new videos are timestamps only: map them by hand against `captions/captions.json` (Shorts) or the narration clip starts on the ChatCut timeline. For an old CapCut project, pass `--draft` with the draft the upload was exported from. Without it, the newest draft in `capcut/` is used, and the report warns if its length doesn't match the upload. If the draft has no text track (captions burned in as an overlay by `tools/captions`), the lines come from the project's `captions/captions.json`, so check that the overlay still starts at 0:00 in the exported cut.
+- **Lines on screen** can only be read from a CapCut draft or a `captions/captions.json` in the project. Dossier videos have neither, so drops are timestamps only: map them by hand against the project's `words.json`.
 - **The first day counts.** YouTube Analytics days run on Pacific Time, so a video published before 08:00 UTC gets its first data on the previous date. `pull` asks from that date, so a Short's first hours aren't lost.
 - Findings feed the playbooks as [measured] data. A post-mortem can **propose** brand changes. Only the user decides brand.
 

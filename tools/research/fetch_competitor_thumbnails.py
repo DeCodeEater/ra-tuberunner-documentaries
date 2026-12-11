@@ -25,9 +25,7 @@ from fetch_competitor_scripts import (
     strip_emoji,
 )
 
-DEFAULT_CHANNEL_URL = "https://www.youtube.com/@movierecapsofficial/videos"
-DEFAULT_OUTPUT_SUBDIR = "movierecapsofficial"
-DEFAULT_OUTPUT_DIR = research_dir(DEFAULT_NICHE, "thumbnails") / DEFAULT_OUTPUT_SUBDIR
+DEFAULT_OUTPUT_DIR = research_dir(DEFAULT_NICHE, "thumbnails") / "competitor"
 DEFAULT_CACHE_DIR = Path(".cache") / "thumbnails"
 DEFAULT_LIMIT = 50
 DEFAULT_COLS = 5
@@ -406,7 +404,7 @@ def _canonical_video_url(stub: dict[str, Any], channel_url: str) -> str:
 
 
 def collect_top_thumbnails(
-    channel_url: str = DEFAULT_CHANNEL_URL,
+    channel_url: str,
     limit: int = DEFAULT_LIMIT,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     cache_dir: Path = DEFAULT_CACHE_DIR,
@@ -493,8 +491,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--url",
-        default=DEFAULT_CHANNEL_URL,
-        help="YouTube channel/tab URL to inspect (default: %(default)s)",
+        required=True,
+        help="YouTube channel/tab URL to inspect",
     )
     parser.add_argument(
         "--limit",
@@ -507,7 +505,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Destination folder for thumbnails, manifest, and contact sheets "
-        f"(default: niches/<niche>/research/thumbnails/{DEFAULT_OUTPUT_SUBDIR})",
+        "(default: niches/<niche>/research/thumbnails/<channel_slug>)",
     )
     parser.add_argument(
         "--niche",
@@ -538,12 +536,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     """CLI entrypoint."""
+    from fetch_competitor_videos import derive_channel_slug  # here, not at the top: that module imports this one
+
     args = build_arg_parser().parse_args()
     collect_top_thumbnails(
         channel_url=args.url,
         limit=args.limit,
         output_dir=args.output_dir
-        or research_dir(args.niche, "thumbnails") / DEFAULT_OUTPUT_SUBDIR,
+        or research_dir(args.niche, "thumbnails") / derive_channel_slug(args.url),
         cache_dir=args.cache_dir,
         cols=args.cols,
         rows=args.rows,

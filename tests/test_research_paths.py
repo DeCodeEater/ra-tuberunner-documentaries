@@ -20,14 +20,16 @@ class ResearchPathTests(unittest.TestCase):
         )
 
     def test_default_outputs_point_at_default_niche(self) -> None:
-        base = Path("niches") / "movie-recaps" / "research"
+        base = Path("niches") / "documentary" / "research"
         self.assertEqual(fetch_competitor_scripts.DEFAULT_OUTPUT_PATH.parent, base / "scripts")
         self.assertEqual(fetch_competitor_thumbnails.DEFAULT_OUTPUT_DIR.parent, base / "thumbnails")
         self.assertEqual(fetch_competitor_titles.DEFAULT_OUTPUT_DIR.parent, base / "titles")
 
     def test_niche_flag_parses(self) -> None:
         for module in (fetch_competitor_scripts, fetch_competitor_thumbnails, fetch_competitor_titles):
-            args = module.build_arg_parser().parse_args(["--niche", "true-crime"])
+            args = module.build_arg_parser().parse_args(
+                ["--url", "https://www.youtube.com/@x", "--niche", "true-crime"]
+            )
             self.assertEqual(args.niche, "true-crime")
         args = fetch_competitor_videos.build_arg_parser().parse_args(
             ["https://www.youtube.com/@x", "--niche", "true-crime"]

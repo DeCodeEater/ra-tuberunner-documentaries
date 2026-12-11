@@ -1,7 +1,7 @@
 [project]
-name = "ra-tuberunner"
+name = "ra-tuberunner-documentaries"
 version = "0.1.0"
-description = "YouTube channel research, scripting, and editing toolkit (multi-channel)"
+description = "Documentary YouTube channel research, scripting and production toolkit"
 requires-python = ">=3.13"
 dependencies = [
     "google-auth-oauthlib>=1.5.0",

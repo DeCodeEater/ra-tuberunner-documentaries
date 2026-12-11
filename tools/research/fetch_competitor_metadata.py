@@ -425,7 +425,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Fetch and analyze competitor descriptions, tags, hashtags, and chapters (no video download)."
     )
-    parser.add_argument("channel_url", help="YouTube channel URL (e.g. https://www.youtube.com/@movierecapsofficial)")
+    parser.add_argument("channel_url", help="YouTube channel URL (e.g. https://www.youtube.com/@SomeChannel)")
     parser.add_argument("--content-type", choices=("videos", "shorts", "all"), default=DEFAULT_CONTENT_TYPE,
                         help="Channel tab(s) to scan (default: %(default)s)")
     parser.add_argument("--top-n", type=int, default=DEFAULT_TOP_N,

@@ -18,7 +18,7 @@ uv run python tools/research/fetch_competitor_videos.py <channel_url> \
 ### Flags
 
 - `--content-type {videos,shorts,all}`: Choose long-form uploads (`videos`, default), Shorts (`shorts`), or both tabs merged (`all`).
-- `--niche <slug>`: Which niche this research is for (a folder under `niches/`, default `movie-recaps`). Research is shared by every channel in the niche. Outputs go to `niches/<niche>/research/videos/<channel_slug>/` unless `--out-dir` is given.
+- `--niche <slug>`: Which niche this research is for (a folder under `niches/`, default `documentary`). Research is shared by every channel in the niche. Outputs go to `niches/<niche>/research/videos/<channel_slug>/` unless `--out-dir` is given.
 - `--top-n 5`: Number of all-time highest-view videos to include.
 - `--recent-n 5`: Number of newest uploads to include.
 - `--max-height 360`: Caps downloads at 360p MP4 (compact, fast to download, and fast for AI agent analysis). Increase to `480` or `720` only if fine on-screen text is unreadable at 360p.
@@ -32,14 +32,14 @@ uv run python tools/research/fetch_competitor_videos.py <channel_url> \
 ### Example: Top 10 Highest-Viewed from Last 50 Uploads (All Assets)
 
 ```bash
-uv run python tools/research/fetch_competitor_videos.py https://www.youtube.com/@movierecapsofficial \
+uv run python tools/research/fetch_competitor_videos.py https://www.youtube.com/@SomeChannel \
   --content-type videos \
   --max-scan 50 \
   --top-n 10 \
   --recent-n 0 \
   --max-height 360 \
   --include-all-assets \
-  --out-dir "niches/movie-recaps/research/videos/movierecapsofficial-recent-top-10"
+  --out-dir "niches/documentary/research/videos/somechannel-recent-top-10"
 ```
 
 ## 2. Storage layout (deduplicated)

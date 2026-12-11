@@ -23,9 +23,7 @@ from fetch_competitor_scripts import (
 )
 from fetch_competitor_thumbnails import slugify_title
 
-DEFAULT_CHANNEL_URL = "https://www.youtube.com/@movierecapsofficial/videos"
-DEFAULT_OUTPUT_SUBDIR = "movierecapsofficial"
-DEFAULT_OUTPUT_DIR = research_dir(DEFAULT_NICHE, "titles") / DEFAULT_OUTPUT_SUBDIR
+DEFAULT_OUTPUT_DIR = research_dir(DEFAULT_NICHE, "titles") / "competitor"
 DEFAULT_CACHE_DIR = Path(".cache") / "titles"
 DEFAULT_TOP_N = 100
 DEFAULT_RECENT_N = 100
@@ -733,7 +731,7 @@ def export_title_analysis(
 
 def collect_channel_titles(
     *,
-    channel_url: str = DEFAULT_CHANNEL_URL,
+    channel_url: str,
     top_n: int = DEFAULT_TOP_N,
     recent_n: int = DEFAULT_RECENT_N,
     max_scan: int = 0,
@@ -808,8 +806,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--url",
-        default=DEFAULT_CHANNEL_URL,
-        help="YouTube channel/tab URL to scan (default: %(default)s)",
+        required=True,
+        help="YouTube channel/tab URL to scan",
     )
     parser.add_argument(
         "--top-n",
@@ -834,7 +832,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Destination folder for manifest, list, and report "
-        f"(default: niches/<niche>/research/titles/{DEFAULT_OUTPUT_SUBDIR})",
+        "(default: niches/<niche>/research/titles/<channel_slug>)",
     )
     parser.add_argument(
         "--niche",
@@ -858,6 +856,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     """CLI entrypoint."""
+    from fetch_competitor_videos import derive_channel_slug  # here, not at the top: that module imports this one
+
     args = build_arg_parser().parse_args()
     collect_channel_titles(
         channel_url=args.url,
@@ -865,7 +865,7 @@ def main() -> int:
         recent_n=args.recent_n,
         max_scan=args.max_scan,
         output_dir=args.output_dir
-        or research_dir(args.niche, "titles") / DEFAULT_OUTPUT_SUBDIR,
+        or research_dir(args.niche, "titles") / derive_channel_slug(args.url),
         cache_dir=args.cache_dir,
         refresh=args.refresh,
     )

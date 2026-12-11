@@ -812,7 +812,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "channel_url",
-        help="YouTube channel URL (e.g. https://www.youtube.com/@Yandou-stories)",
+        help="YouTube channel URL (e.g. https://www.youtube.com/@SomeChannel)",
     )
     parser.add_argument(
         "--content-type",

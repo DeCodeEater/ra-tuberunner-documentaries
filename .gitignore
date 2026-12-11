@@ -13,7 +13,6 @@ check.json
 # Heavy/generated files: source footage, renders (per channel), competitor downloads (per niche)
 niches/*/channels/*/projects/*/*/media/
 niches/*/channels/*/projects/*/*/out/
-niches/*/channels/*/projects/*/*/capcut/backup_*/
 niches/*/research/
 niches/*/channels/*/analytics/
 
@@ -25,6 +24,3 @@ niches/documentary/exports/
 niches/documentary/ENV-REPORT.md
 niches/documentary/tools/SETUP-OK
 
-# Caption renderer: commercial fonts are supplied locally, never committed
-tools/captions/public/fonts/*
-!tools/captions/public/fonts/README.md

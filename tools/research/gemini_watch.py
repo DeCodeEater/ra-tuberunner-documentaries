@@ -9,7 +9,7 @@ tag its answers [observed] and spot-check them before they become playbook rules
 Usage (from the repo root; the script reads plain environment variables, so pass --env-file):
     uv run --env-file .env python tools/research/gemini_watch.py "https://www.youtube.com/watch?v=ID" \
         --start 0 --end 120 --fps 4 --prompt "List every cut as MM:SS.s ..." \
-        --out niches/movie-recaps/research/<study>/gemini/ID_0-120.md
+        --out niches/documentary/research/<study>/gemini/ID_0-120.md
 
 Writes the answer to `--out` (or prints it) and the full request/response record to `<out>.json`.
 Only public (or unlisted) videos work. Free tier: about 8 hours of YouTube video per day.

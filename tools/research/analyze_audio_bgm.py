@@ -2,7 +2,7 @@
 
 Method: narration is almost always mixed dead-centre, so it lives in the MID signal (L+R)/2 and
 cancels out of the SIDE signal (L-R)/2. Most music beds are stereo, so SIDE is a usable proxy for
-the bed. This is the same mid/side split used for the Yandou audit, made repeatable.
+the bed. This is the same mid/side split from our earlier manual audits, made repeatable.
 
 Limits (also written into every JSON result):
 - A mono or near-mono mix has no SIDE signal, so the bed can't be separated (`mono_mix: true`).

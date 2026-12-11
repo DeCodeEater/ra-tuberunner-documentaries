@@ -10,7 +10,7 @@ This skill is local-first by default; every path capable of making network reque
 
 ## Strictly Offline Scripts (Zero Network Access)
 
-`probe.py`, `frames.py`, `render.py`, `check.py`, `chatcut_check.py` and `capcut_check.py` run 100% offline and never upload footage, frames, or scripts.
+`probe.py`, `frames.py`, `render.py`, `check.py` and `chatcut_check.py` run 100% offline and never upload footage, frames, or scripts.
 
 ## API Keys & Consent Security Conventions
 

@@ -13,10 +13,9 @@ from typing import Any
 
 import yt_dlp
 
-DEFAULT_CHANNEL_URL = "https://www.youtube.com/@Yandou-stories/shorts"
 NICHES_ROOT = Path("niches")
-DEFAULT_NICHE = "movie-recaps"
-DEFAULT_OUTPUT_NAME = "yandou-stories-top-50.txt"
+DEFAULT_NICHE = "documentary"
+DEFAULT_OUTPUT_NAME = "top-50.txt"
 DEFAULT_CACHE_DIR = Path(".cache")
 DEFAULT_LIMIT = 50
 
@@ -686,8 +685,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--url",
-        default=DEFAULT_CHANNEL_URL,
-        help="YouTube channel/tab URL to inspect (default: %(default)s)",
+        required=True,
+        help="YouTube channel/tab URL to inspect",
     )
     parser.add_argument(
         "--limit",

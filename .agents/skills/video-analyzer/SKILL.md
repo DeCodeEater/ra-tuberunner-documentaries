@@ -1,7 +1,7 @@
 ---
 name: video-analyzer
 user-invocable: true
-description: Analyze a finished reference video locally to extract shot rhythm, loudness/audio density, and contact sheets, then distill reusable editing and storytelling patterns into plain Markdown REFERENCE_NOTES.md without leaking source plot details. Use for one finished reference video. Not for a whole channel (channel-research) or for watching a film we will recap (the film-watcher agent).
+description: Analyze a finished reference video locally to extract shot rhythm, loudness/audio density, and contact sheets, then distill reusable editing and storytelling patterns into plain Markdown REFERENCE_NOTES.md without leaking source plot details. Use for one finished reference video. Not for a whole channel (channel-research).
 ---
 
 # Video Analyzer — Finished Film Pacing & Craft Breakdown

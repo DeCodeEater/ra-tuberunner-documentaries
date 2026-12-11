@@ -31,4 +31,4 @@
 
 | Channel | Entry point | Formats |
 |---|---|---|
-| *(none yet)* | Copy `niches/movie-recaps/channels/ra-movie-recaps/` as the template when creating a documentary channel | Long-form archival-dossier documentaries, Shorts |
+| *(none yet)* | Follow "Adding a channel" in [AGENTS.md](../../AGENTS.md) | Long-form archival-dossier documentaries, Shorts |

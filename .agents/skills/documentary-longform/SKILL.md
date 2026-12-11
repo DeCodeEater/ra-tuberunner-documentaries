@@ -1,6 +1,6 @@
 ---
 name: documentary-longform
-description: Niche playbook for long-form 16:9 documentary videos in niches/documentary/. Combines the archival-dossier production skills with competitor-measured reference slots populated via channel-research. Use when writing, editing or packaging a long-form documentary. Not for movie recaps.
+description: Niche playbook for long-form 16:9 documentary videos in niches/documentary/. Combines the archival-dossier production skills with competitor-measured reference slots populated via channel-research. Use when writing, editing or packaging a long-form documentary.
 ---
 # Documentary Long-Form Playbook
 

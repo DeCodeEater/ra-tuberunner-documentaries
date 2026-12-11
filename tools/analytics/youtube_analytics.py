@@ -6,9 +6,9 @@ and CTR, from the daily "reach" bulk reports). Setup and the Google Cloud steps 
 tools/analytics/README.md.
 
 Usage (from the repo root):
-    uv run python tools/analytics/youtube_analytics.py auth      --channel ra-movie-recaps
-    uv run python tools/analytics/youtube_analytics.py reach-job --channel ra-movie-recaps
-    uv run python tools/analytics/youtube_analytics.py pull      --channel ra-movie-recaps
+    uv run python tools/analytics/youtube_analytics.py auth      --channel <channel>
+    uv run python tools/analytics/youtube_analytics.py reach-job --channel <channel>
+    uv run python tools/analytics/youtube_analytics.py pull      --channel <channel>
     uv run python tools/analytics/youtube_analytics.py link       <project-dir> <video-id-or-url>
     uv run python tools/analytics/youtube_analytics.py postmortem <project-dir> [--draft <draft_content.json>]
 
@@ -812,7 +812,7 @@ def main(argv: list[str] | None = None) -> int:
                           ("reach-job", cmd_reach_job, "one-time: start the daily impressions/CTR reports"),
                           ("pull", cmd_pull, "fetch the channel's analytics")):
         p = sub.add_parser(name, help=hlp)
-        p.add_argument("--channel", required=True, help="channel folder name, e.g. ra-movie-recaps")
+        p.add_argument("--channel", required=True, help="channel folder name, under niches/<niche>/channels/")
         p.set_defaults(fn=fn)
     p = sub.add_parser("link", help="tie a project folder to its uploaded video")
     p.add_argument("project", type=Path)
