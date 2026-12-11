@@ -34,4 +34,4 @@ The cutting numbers live in [policies/copyright-core.md](../../../policies/copyr
 
 ## Network use
 
-Everything runs locally except `tts.py` with a cloud engine (`fish`, `openai`, self-hosted `indextts`), which sends the narration text and voice id. `--engine local` keeps it offline. See [remote-services.md](references/remote-services.md).
+Everything runs locally except `tts.py` with a cloud engine (`fish`, `openai`, self-hosted `indextts`), which sends the narration text and voice id. `--engine local` keeps it offline. Cloud engines read their keys from `.env`, so run them as `uv run --env-file .env python .agents/skills/video-editor/scripts/tts.py ...`. See [remote-services.md](references/remote-services.md).
