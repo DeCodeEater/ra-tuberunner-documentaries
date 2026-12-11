@@ -6,7 +6,7 @@ description: Editing tools for videos that use third-party clips or a timeline.j
 
 # Video Editor: tools for the cut and its checks
 
-> Adapted from the `video-recap` skill by PiteChen (Zen Story AI), MIT-licensed: see [LICENSE](LICENSE). Renamed in this workspace on 2026-12-03. On 2026-12-09 the upstream tools we never used were removed (`plan.py`, `dashboard.py`, `library.py`, `export_jianying.py`, `packaging.py`, `transcribe.py`, and their references and assets); they are in git history before that date.
+> Adapted from the `video-recap` skill by PiteChen (Zen Story AI), MIT-licensed: see [LICENSE](LICENSE). Renamed in this workspace on 2026-12-03.
 
 **This skill is a toolbox, not a workflow.** The order of work is in [niches/documentary/WORKFLOW.md](../../../niches/documentary/WORKFLOW.md), and dossier videos are built and rendered with `dossier-pipeline`. Use these tools when a video contains third-party clips (the copyright checks) or needs a quick probe, frame sheet or synthesized voice.
 

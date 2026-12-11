@@ -3,7 +3,7 @@
 ChatCut saves each project as plain files: project.chatcutproject/timelines/<id>.json holds the placed
 items (startFrame, durationFrames, sourceIn in microseconds) and assets/video/<id>.json holds each
 asset's file path. This reads them straight from disk, so it checks what is really in the editor,
-including every change the user made by hand, with the same rules as check.py and capcut_check.py:
+including every change the user made by hand, with the same rules as check.py:
 clips < MAX_CLIP_S (2-second rule, near-continuous pieces counted as one), no reused source intervals,
 plus a warning (never a fail) for possible same-shot rewinds.
 

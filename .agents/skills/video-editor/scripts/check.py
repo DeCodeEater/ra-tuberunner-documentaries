@@ -100,7 +100,7 @@ def _scan_edge_audio(media: Path, timeline: dict[str, Any] | None, spans: Sequen
 
 
 _CONTINUATION_S = 1 / 60  # half a frame at 30 fps: a gap this small means one clip split in two
-MAX_CLIP_S = 2.0  # copyright-core rule 1: no uninterrupted source clip may reach this (user decision 2026-12-05, was 5.0)
+MAX_CLIP_S = 2.0  # copyright-core rule 1: no uninterrupted source clip may reach this (user decision 2026-12-05)
 
 
 def _check_copyright_cuts(
@@ -216,7 +216,7 @@ def _check_rewinds(
 
     The copyright rules allow backward jumps, but splitting a long clip as "later half, then earlier half"
     plays the same shot twice on screen (John Carter Short, user report 2026-12-05). Fix by trimming the
-    clip, using two forward pieces >= 3.0 s apart, or cutting to a different shot.
+    clip, using two forward pieces >= 1.0 s apart, or cutting to a different shot.
 
     cuts: the film's shot-cut times (source seconds). Without them, a pair within `window` clips is reported
     when the later clip jumps back <= REWIND_MAX_BACK_S and ends within REWIND_NEAR_S of where the earlier
